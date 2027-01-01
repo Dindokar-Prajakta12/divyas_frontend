@@ -30,6 +30,7 @@ function Login() {
     try {
       const response = await fetch(`${API_URL}/api/users/login`, {
         method: 'POST',
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
         },
@@ -43,9 +44,7 @@ function Login() {
         return
       }
 
-      if (data.token) {
-        localStorage.setItem('token', data.token)
-      }
+      localStorage.removeItem('token')
       if (data.user) {
         localStorage.setItem('user', JSON.stringify(data.user))
       }

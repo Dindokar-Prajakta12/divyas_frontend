@@ -24,6 +24,7 @@ function ForgotPassword() {
     try {
       const response = await fetch(`${API_URL}/api/users/forgot-password`, {
         method: 'POST',
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
         },
@@ -55,6 +56,7 @@ function ForgotPassword() {
     try {
       const response = await fetch(`${API_URL}/api/users/verify-otp`, {
         method: 'POST',
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
         },
@@ -87,6 +89,7 @@ function ForgotPassword() {
     try {
       const response = await fetch(`${API_URL}/api/users/update-password`, {
         method: 'POST',
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
         },

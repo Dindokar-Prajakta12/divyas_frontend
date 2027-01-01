@@ -15,28 +15,20 @@ function Dashboard() {
   const [error, setError] = useState('')
 
   useEffect(() => {
-    const token = localStorage.getItem('token')
-    if (!token) {
-      navigate('/login', { replace: true })
-      return
-    }
-
     let cancelled = false
 
     const fetchProfile = async () => {
       try {
         const response = await fetch(`${API_URL}/api/users/profile`, {
           method: 'GET',
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
+          credentials: 'include',
         })
 
         const data = await response.json()
 
         if (response.status === 401) {
-          localStorage.removeItem('token')
           localStorage.removeItem('user')
+          localStorage.removeItem('token')
           if (!cancelled) {
             navigate('/login', {
               replace: true,
@@ -75,10 +67,19 @@ function Dashboard() {
     }
   }, [navigate])
 
-  const handleLogout = () => {
-    localStorage.removeItem('token')
-    localStorage.removeItem('user')
-    navigate('/login', { replace: true })
+  const handleLogout = async () => {
+    try {
+      await fetch(`${API_URL}/api/users/logout`, {
+        method: 'POST',
+        credentials: 'include',
+      })
+    } catch {
+      // Clear local session state even if server is unreachable
+    } finally {
+      localStorage.removeItem('user')
+      localStorage.removeItem('token')
+      navigate('/login', { replace: true })
+    }
   }
 
   return (

@@ -6,13 +6,13 @@ import Register from './components/register'
 import './App.css'
 
 function ProtectedRoute({ children }) {
-  const token = localStorage.getItem('token')
-  return token ? children : <Navigate to="/login" replace />
+  const user = localStorage.getItem('user')
+  return user ? children : <Navigate to="/login" replace />
 }
 
 function PublicOnlyRoute({ children }) {
-  const token = localStorage.getItem('token')
-  return token ? <Navigate to="/dashboard" replace /> : children
+  const user = localStorage.getItem('user')
+  return user ? <Navigate to="/dashboard" replace /> : children
 }
 
 function App() {
